@@ -1,0 +1,216 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Code Kavach</title>
+<meta name="claude:search" content="Code Kavach is a Telugu and English cyber security and coding learning site with seven pages and top navigation, built one page at a time.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2fa;--card:#fff;--ink:#132347;--line:#c9d3ea;--blue:#2447c5;--gold:#ffb627;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1730;--card:#172447;--ink:#e8edfb;--line:#33457a;--blue:#8aa4ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1730;--card:#172447;--ink:#e8edfb;--line:#33457a;--blue:#8aa4ff;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Anek Telugu',sans-serif}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px;background:var(--card);border-bottom:3px solid var(--gold);position:sticky;top:env(safe-area-inset-top,0);z-index:2}
+nav a{white-space:nowrap;padding:6px 10px;border-radius:6px;color:inherit;text-decoration:none}nav a.on{background:var(--gold);color:#132347;font-weight:600}
+.wrap{max-width:1050px;margin:auto;padding:14px;display:grid;gap:14px}h1{line-height:1.2}
+section{display:none;min-width:0}section.on{display:block}
+details,.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}summary{font-weight:600;cursor:pointer}
+input,textarea,button,.btn{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px;max-width:100%}
+input,textarea{width:100%;margin:4px 0}textarea{font-family:monospace;min-height:90px}
+button,.btn{cursor:pointer;margin:3px;text-decoration:none;display:inline-block}.go{background:var(--gold);color:#132347;font-weight:600}
+pre{overflow-x:auto;background:var(--bg);padding:8px;border-radius:6px;white-space:pre-wrap}
+#ai{display:none;position:fixed;right:0;top:0;bottom:0;width:min(340px,92vw);background:var(--card);border-left:3px solid var(--gold);z-index:5;flex-direction:column;padding:calc(10px + env(safe-area-inset-top,0)) 10px calc(10px + env(safe-area-inset-bottom,0))}
+#ai.open{display:flex}#log{flex:1;overflow:auto;white-space:pre-wrap}#log p{border-bottom:1px solid var(--line)}
+#fab{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0));display:none;z-index:4}
+@media(min-width:900px){.wrap.hasai{grid-template-columns:1fr 320px}.hasai #ai{display:flex;position:sticky;top:60px;height:80vh;width:auto;border:1px solid var(--line)}#fab,#close{display:none!important}}
+.hero{text-align:center;padding:30px 10px}.hero h2{font-size:64px;margin:0;color:var(--blue)}
+canvas{width:100%;max-width:420px;border:2px solid var(--gold);border-radius:10px;touch-action:none;display:block;margin:auto}
+.pad{text-align:center;user-select:none}.pad button{width:64px;height:48px}
+
+nav a{white-space:nowrap}nav a[aria-current]{background:var(--gold);color:#132347;font-weight:600}
+footer{display:flex;justify-content:space-between;padding:12px 0 70px}footer a{color:inherit;border:1px solid var(--gold);border-radius:8px;padding:8px 12px}
+footer a{text-decoration:none}
+button,.btn,footer a{position:relative;overflow:hidden;border:0;border-radius:0;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);background:linear-gradient(135deg,#2447c5,#6a35c9);color:#fff;font-weight:600;padding:11px 18px;cursor:pointer;transition:transform .12s,filter .2s}
+.go{background:linear-gradient(135deg,#ffd166,#ff9f1c);color:#132347}
+button::after,.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;background:linear-gradient(100deg,transparent,#fff8,transparent);transform:skewX(-20deg);transition:left .5s;pointer-events:none}
+button:hover::after,.btn:hover::after,button:focus-visible::after{left:130%}
+button:active,.btn:active,footer a:active{transform:scale(.95);filter:brightness(1.2)}
+button:focus-visible,.btn:focus-visible,footer a:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+button:disabled{opacity:.5}
+nav a{border-radius:0;padding:8px 18px;background:var(--bg);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.pad button{width:64px;height:64px;border-radius:50%;clip-path:none;box-shadow:0 5px 0 #16296f;margin:4px}
+.pad button:active{box-shadow:0 1px 0 #16296f;transform:translateY(4px)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.tiles a{display:grid;place-content:center;min-height:88px;margin:0}
+.rip{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff9;transform:translate(-50%,-50%);pointer-events:none;animation:rip .5s forwards}
+@keyframes rip{to{width:240px;height:240px;opacity:0}}
+@media(prefers-reduced-motion:reduce){button::after,.btn::after,.rip{display:none}}
+button[data-c],.btn[data-c]{background:linear-gradient(135deg,hsl(var(--h) 70% 32%),hsl(calc(var(--h) + 40) 70% 38%));color:#fff}
+.tap0{animation:pop .35s}.tap1{animation:wob .4s}.tap2{animation:jump .4s}.tap3{animation:glow .5s}
+@keyframes pop{50%{transform:scale(1.14)}}@keyframes wob{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}@keyframes jump{50%{transform:translateY(-8px)}}@keyframes glow{50%{filter:brightness(1.9)}}
+#bg{position:fixed;inset:0;z-index:-1;opacity:.28;pointer-events:none;border:0;max-width:none;width:100%;height:100%;border-radius:0;margin:0}
+.in{animation:in .4s ease}@keyframes in{from{opacity:0;transform:translateY(14px)}}@keyframes flow{50%{background-position:100% 50%}}
+.ad,#promo{color:#fff;text-align:center;background:linear-gradient(120deg,#071028,#6a35c9,#2447c5,#071028);background-size:300% 300%;animation:flow 7s linear infinite}
+.ad{padding:14px;border-radius:14px}
+#promo,#intro{position:fixed;inset:0;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+#promo{display:none;z-index:10;overflow:auto}#promo.on{display:flex}#promo h2{font-size:46px;margin:0}#promo p{font-size:20px;margin:6px;animation:in .8s both}
+#intro{display:flex;z-index:20;background:#071028;color:#7dffb0;transition:opacity .6s}#intro.out{opacity:0;pointer-events:none}#intro pre{background:none;min-height:5em;text-align:left}
+#intro h2{color:#fff;font-size:42px;opacity:0;transition:1s}#intro h2.glow{opacity:1;text-shadow:0 0 20px #ffb627}
+.hero h2{font-size:46px;line-height:1.1}#view a:not(.btn){color:var(--blue,#2447c5)}
+</style></head><body>
+<nav id="nav" aria-label="Pages"></nav><div class="wrap" id="wrap"><div style="min-width:0"><main id="view"></main><footer id="pager"></footer></div><aside id="ai"><button id="close">Close ✕</button><b id="aiName"></b><div id="log"></div><textarea id="q" placeholder="Ask in Telugu or English / అడగండి"></textarea><button class="go" id="ask">Ask</button></aside></div><button id="fab" class="go">AI assistant</button>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+<script>const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const el=(t,txt,p)=>{const e=document.createElement(t);e.textContent=txt;p&&p.append(e);return e};
+// Python
+function py(code){let out='';Sk.configure({output:t=>out+=t,inputfun:()=>'',__future__:Sk.python3,read:f=>Sk.builtinFiles.files[f]});Sk.execLimit=3000;
+return Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody('<stdin>',false,code,true)).then(()=>out,e=>out+'Error: '+e.toString())}
+const noPy=()=>typeof Sk==='undefined';
+
+function lessons(box,data,track){box.textContent='';const done=load('done',{});data.forEach(([level,text])=>{const d=el('details','',box);el('summary',level,d);text.trim().split('\n').forEach(line=>{const[t,n]=line.split(' — '),p=el('div','',d);p.className='box';if(track){const c=el('input','',p);c.type='checkbox';c.style.width='auto';c.setAttribute('aria-label','Done: '+t);c.checked=!!done[t];c.onchange=()=>{done[t]=c.checked;save('done',done);box.dispatchEvent(new Event('count'))}}el('b',' '+t,p);el('div',n,p);el('button','Explain / వివరించు',p).onclick=()=>ask('Teach me "'+t+'" ('+level+') step by step, with an example and a small exercise.')})})}
+const AI={cyber:'Cyber Security AI',academy:'AI Coding Assistant',hacking:'Ethical Security AI',game:'AI Cyber Assistant'},chats={};let page,sample=null,busy=false;
+(async()=>{try{sample=await window.claude?.use('sample')}catch{}})();
+function drawLog(){const l=$('#log');l.textContent='';(chats[page]||[]).forEach(m=>el('p',(m.role==='user'?'You: ':'AI: ')+m.content,l));l.scrollTop=l.scrollHeight}
+function aiRoute(id){page=id;$('#wrap').classList.toggle('hasai',!!AI[id]);$('#ai').classList.remove('open');$('#fab').style.display=AI[id]?'block':'';$('#aiName').textContent=AI[id]||'';drawLog()}
+async function ask(q){$('#ai').classList.add('open');if(!q||busy)return;const k=page,h=chats[k]||=[];if(!sample)return el('p','AI is not available in this view. Open the page while signed in to Claude.',$('#log'));
+busy=true;h.push({role:'user',content:q});drawLog();const a=el('p','Thinking…',$('#log'));
+const sys='You are '+AI[k]+' in a learning site. Answer in Telugu or English to match the question. Teach defence and authorized lab practice only; refuse help attacking systems without permission. ';
+try{const r=await sample(h.map((m,i)=>i?m:{role:'user',content:sys+m.content}),{cache:false,onText:({text})=>a.textContent='AI: '+text});h.push({role:'assistant',content:r.text})}catch(e){h.pop();a.textContent='AI could not answer. Try again later.'}busy=false}
+$('#ask').onclick=()=>{const q=$('#q').value.trim();$('#q').value='';ask(q)};$('#fab').onclick=()=>$('#ai').classList.add('open');$('#close').onclick=()=>$('#ai').classList.remove('open');
+addEventListener('pointerdown',e=>{const b=e.target.closest('button,.btn');if(!b)return;const r=b.getBoundingClientRect(),s=el('span','',b);s.className='rip';s.style.left=e.clientX-r.left+'px';s.style.top=e.clientY-r.top+'px';setTimeout(()=>s.remove(),500)});
+</script><script>// Each page file calls Power.page(id, english, telugu, render)
+const Power = {
+  pages: [],
+  page(id, en, te, render) { this.pages.push({ id, en, te, render }); },
+  start() {
+    const $ = s => document.querySelector(s);
+    const link = (parent, page, text) => {
+      const a = document.createElement('a');
+      a.href = '#' + page.id; a.textContent = text; parent.append(a);
+    };
+    this.pages.forEach((p, i) => link($('#nav'), p, (i + 1) + '. ' + p.en));
+    const route = () => {
+      let i = this.pages.findIndex(p => '#' + p.id === location.hash);
+      if (i < 0) i = 0;
+      const p = this.pages[i], view = $('#view'), pager = $('#pager');
+      view.textContent = ''; pager.textContent = '';
+      const h = document.createElement('h1');
+      h.textContent = p.en + ' / ' + p.te; view.append(h);
+      if (p.render) p.render(view);
+      else view.append('Page ' + (i + 1) + ' is not built yet. / ఈ పేజీ ఇంకా తయారు కాలేదు.');
+      aiRoute(p.id); this.now = p.id;
+      [...$('#nav').children].forEach((a, n) => a.toggleAttribute('aria-current', n === i));
+      $('#nav').children[i].scrollIntoView({ block: 'nearest', inline: 'center' });
+      if (i > 0) link(pager, this.pages[i - 1], '← Back / వెనుకకు');
+      if (i < this.pages.length - 1) link(pager, this.pages[i + 1], 'Next / తర్వాత →');
+      scrollTo(0, 0);
+    };
+    addEventListener('hashchange', route); route();
+  }
+};
+</script><script>let n=0;const paint=()=>$$('button,.btn').forEach(b=>{if(!b.dataset.c){b.dataset.c=++n;b.style.setProperty('--h',n*47%360)}});
+new MutationObserver(paint).observe(document.body,{childList:true,subtree:true});paint();
+addEventListener('click',e=>{const b=e.target.closest('button,.btn');if(!b)return;const a='tap'+b.dataset.c%4;b.classList.remove(a);void b.offsetWidth;b.classList.add(a)});
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,link=(t,h,p)=>{const a=el('a',t,p);a.className='btn';a.href=h};
+const BG={home:['01{}<>;',0,1.6,'#2bbf6a'],login:['●○',0,-.6,'#8a5cf6'],topics:[['def','if','for','</>'],.8,0,'#2447c5'],cyber:['•',.4,.3,'#0ea5b7'],academy:[['{','}','()',';'],0,-1,'#ff9f1c'],hacking:[['0x1F','ssh','OK','403'],0,.4,'#22a55a'],game:['✦·',-1.2,0,'#d99a00']};
+const cv=el('canvas','',document.body),g=cv.getContext('2d');cv.id='bg';let cur='home',ps=[];
+function setBg(id){cur=id;cv.width=innerWidth;cv.height=innerHeight;const set=Array.from(BG[id][0]);ps=Array.from({length:45},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,s:.5+Math.random(),c:set[Math.random()*set.length|0]}));if(still)frame(0)}
+function frame(t){const[,vx,vy,col]=BG[cur],W=cv.width,H=cv.height;g.clearRect(0,0,W,H);g.fillStyle=g.strokeStyle=col;g.font='16px monospace';
+ps.forEach(p=>{if(!still){p.x=(p.x+vx*p.s+W)%W;p.y=(p.y+vy*p.s+H)%H}g.fillText(p.c,p.x,p.y)});
+if(cur==='cyber')ps.forEach((a,i)=>ps.slice(i+1).forEach(b=>{if(Math.hypot(a.x-b.x,a.y-b.y)<90){g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}));
+if(cur==='hacking')g.fillRect(0,t/8%H,W,3);
+if(!still)requestAnimationFrame(frame)}
+if(!still)requestAnimationFrame(frame);addEventListener('resize',()=>setBg(cur));
+const T={Python:{l:'Variables store values\nLoops repeat work\nFunctions let you reuse code',x:'for i in range(3):\n    print(i)',q:'Write code that prints 10'},
+Java:{l:'Code lives inside classes\nEvery variable has a type\nmain is where a program starts',x:'int total = 2 + 3;\nSystem.out.println(total);',q:'What does System.out.println(2 + 3) print?',c:['5','23']},
+'C++':{l:'main returns an int\nstd::cout prints output\nstd::vector holds a growing list',x:'#include <iostream>\nint main() { std::cout << "Hi"; }',q:'Which one writes to the screen?',c:['std::cout','std::cin']},
+'Cyber Security':{l:'Use long, unique passwords\nTurn on 2FA\nCheck links before opening',x:'Warning sign: "Send your OTP now or lose your account"',q:'A message asks for your OTP. What do you do?',c:['Report it','Send it']},
+'Ethical Hacking':{l:'Get written permission first\nPractise in your own virtual lab\nReport and help fix what you find',x:'Lab: two virtual machines on an isolated network',q:'When may you test a system?',c:['With written permission','Any time']}};
+function topic(k,box){const t=T[k],r=el('p','');box.textContent='';el('h2',k,box);const u=el('ul','',box);t.l.split('\n').forEach(s=>el('li',s,u));el('pre',t.x,box);el('b','Exercise / అభ్యాసం: '+t.q,box);el('br','',box);
+const ok='Correct! / సరైనది!';
+if(t.c)[...t.c].sort(()=>Math.random()-.5).forEach(o=>el('button',o,box).onclick=()=>r.textContent=o===t.c[0]?ok:'Try again. / మళ్ళీ ప్రయత్నించండి.');
+else{const a=el('textarea','',box);el('button','Run',box).onclick=async()=>{if(noPy())return r.textContent='Python did not load.';const o=(await py(a.value)).trim();r.textContent=o==='10'?ok:'Output: '+o}}
+box.append(r)}
+const baseRoute=aiRoute;aiRoute=id=>{baseRoute(id);setBg(id);const v=$('#view');v.classList.remove('in');void v.offsetWidth;v.classList.add('in');
+if(id==='home'){const d=el('div','');d.className='ad';el('b','Code Kavach: learn coding and cyber security',d);el('p','కోడింగ్ మరియు సైబర్ సెక్యూరిటీ నేర్చుకోండి',d);link('Start Learning','#topics',d);link('View ad','#promo',d);v.prepend(d)}
+if(id==='topics'){const w=el('div',''),bar=el('div','',w),box=el('div','Tap a topic / ఒక విషయాన్ని ఎంచుకోండి',w);box.id='topic';box.className='box';for(const k in T)el('button',k,bar).onclick=()=>{$('#tList').hidden=true;topic(k,box)};v.querySelector('h1').after(w)}};
+const ad=el('div','',document.body);ad.id='promo';el('h2','Code Kavach',ad);['Python, Java and C++','Cyber Security','Ethical Hacking in authorized labs','Cyber World game','కోడింగ్ నేర్చుకోండి, సురక్షితంగా ఉండండి'].forEach((s,i)=>el('p',s,ad).style.animationDelay=i*.4+'s');link('Start Learning','#home',ad);
+const showAd=()=>ad.classList.toggle('on',location.hash==='#promo');addEventListener('hashchange',showAd);showAd();
+if(!still&&location.hash!=='#promo'){const o=el('div','',document.body),pre=el('pre','',o),name=el('h2','Code Kavach',o),code='> boot kavach.sys\n> loading lessons...\n> shield: ON';el('small','Tap to skip',o);o.id='intro';let i=0;
+const end=()=>{clearInterval(timer);o.classList.add('out');setTimeout(()=>o.remove(),600)},timer=setInterval(()=>{pre.textContent=code.slice(0,++i);if(i>=code.length){clearInterval(timer);name.classList.add('glow');setTimeout(end,1400)}},40);o.onclick=end}
+</script>
+<script>Power.page('home','Welcome','స్వాగతం',view=>{
+view.innerHTML="<div class=\"hero\"><h2>Code Kavach</h2>\n<h1>Welcome to Code Kavach, developed by Pavan Kumar</h1>\n<p>కోడ్ కవచ్‌కు స్వాగతం. సైబర్ సెక్యూరిటీ మరియు కోడింగ్ నేర్చుకోండి.</p>\n<p>Contact / సంప్రదించండి: <a href=\"tel:8074370230\">8074370230</a></p>\n<a class=\"btn go\" href=\"#login\">Get started / ప్రారంభించండి</a></div>";
+
+const t=el("div","",view.firstElementChild);t.className="tiles";Power.pages.slice(1).forEach(p=>{const a=el("a",p.en+" / "+p.te,t);a.className="btn";a.href="#"+p.id});
+});
+</script>
+<script>Power.page('login','Login','లాగిన్',view=>{
+view.innerHTML="<h1>Login / లాగిన్</h1><div class=\"box\">\n<button data-social=\"Google\">Continue with Google</button><button data-social=\"Facebook\">Continue with Facebook</button>\n<button id=\"byEmail\">Email ID</button><button id=\"byUser\">Username</button><button id=\"mk\">Create New Account / కొత్త ఖాతా</button>\n<input id=\"id\" placeholder=\"Email ID or Username\" autocomplete=\"username\">\n<input id=\"email\" type=\"email\" placeholder=\"Email ID\" hidden>\n<input id=\"pw\" type=\"password\" placeholder=\"Password (8+ characters)\">\n<button class=\"go\" id=\"submit\">Login</button><button id=\"out\">Logout</button>\n<p id=\"msg\" role=\"status\"></p>\n<small>Demo account saved only in this browser. Do not use a real password.<br>ఇది డెమో ఖాతా. మీ నిజమైన పాస్‌వర్డ్ వాడవద్దు.</small></div>";
+// login
+let mode='login';
+const say=t=>$('#msg').textContent=t;
+const who=()=>{const u=load('me');say(u?'Signed in as '+u:'')};
+$$('[data-social]').forEach(b=>b.onclick=()=>say(b.dataset.social+' sign-in is not connected yet: it needs the owner’s Firebase/OAuth keys and hosting. Use Create New Account. / ఇంకా కనెక్ట్ కాలేదు.'));
+function setMode(m,ph){mode=m;$('#email').hidden=m!=='new';$('#id').placeholder=ph;$('#submit').textContent=m==='new'?'Create account':'Login';say('')}
+$('#mk').onclick=()=>setMode('new','Username');$('#byEmail').onclick=()=>setMode('login','Email ID');$('#byUser').onclick=()=>setMode('login','Username');
+async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+$('#submit').onclick=async()=>{const users=load('users',[]),id=$('#id').value.trim(),em=$('#email').value.trim().toLowerCase(),pw=$('#pw').value;
+if(!id||pw.length<8)return say('Enter your name/email and an 8+ character password.');
+if(mode==='new'){if(!/^\S+@\S+\.\S+$/.test(em))return say('Enter a valid Email ID.');if(users.some(u=>u.n===id||u.e===em))return say('Account already exists.');users.push({n:id,e:em,h:await hash(id+pw)});save('users',users);save('me',id);setMode('login','Email ID or Username')}
+else{const u=users.find(u=>u.n===id||u.e===id.toLowerCase());if(!u||u.h!==await hash(u.n+pw))return say('Wrong details. / వివరాలు తప్పు.');save('me',u.n)}$('#pw').value='';who()};
+$('#out').onclick=()=>{save('me',null);who()};who();
+
+
+});
+</script>
+<script>Power.page('topics','Topics','విషయాలు',view=>{
+view.innerHTML="<h1>Cyber Security &amp; Coding / విషయాలు</h1><div id=\"tList\"></div>\n<a class=\"btn go\" href=\"#cyber\">Cyber course</a><a class=\"btn go\" href=\"#academy\">Coding academy</a>";
+lessons($('#tList'),[["Basics / ప్రాథమికం", "Computers — CPU, memory, files and the operating system\nInternet — how a browser reaches a website\nCoding basics — variables, conditions, loops and functions"], ["Intermediate / మధ్యస్థం", "Networking — IP, DNS, ports and HTTP\nLinux — files, permissions and commands\nData structures — lists, maps, stacks and queues"], ["Pro / అధునాతనం", "Cryptography — encryption, hashing and signatures\nSecure coding — validate input, protect secrets\nIncident response — detect, contain and recover"]],0);
+});
+</script>
+<script>Power.page('cyber','Cyber Course','సైబర్ కోర్సు',view=>{
+view.innerHTML="<h1>Cyber Security Course / కోర్సు</h1><p class=\"box\">Real practice needs genuine labs or APIs. This page teaches concepts.<br>నిజమైన ప్రాక్టీస్‌కు అసలైన ల్యాబ్‌లు/API అవసరం.</p><p id=\"prog\"></p><div id=\"cList\"></div>";
+lessons($('#cList'),[["1. Beginner", "CIA triad — keep data secret, correct and available\nPasswords — long, unique, kept in a password manager\n2FA — a second proof besides the password\nPhishing — check sender and link; never share an OTP\nUpdates — patches close known holes"], ["2. Foundations", "IP and DNS — addresses and names of machines\nHTTPS — encrypts traffic, but a scam site can use it too\nFirewall — allows or blocks traffic by rules\nMalware — viruses, ransomware and spyware\nBackups — 3 copies, 2 media, 1 offsite"], ["3. Intermediate", "Least privilege — give only the access needed\nHashing — store salted, slow password hashes\nLogging — record and review sign-ins and errors\nWeb risks — injection, XSS and broken access control\nEncryption — protect data stored and in transit"], ["4. Professional", "Threat modelling — list assets, threats and defences\nVulnerability management — find, rank, patch, verify\nIncident response — prepare, detect, contain, recover, learn\nCloud security — identity, settings and monitoring\nCareers — SOC analyst, security engineer, auditor"]],1);const count=()=>{const d=load('done',{}),b=$$('#cList input');$('#prog').textContent='Completed / పూర్తి: '+[...b].filter(x=>x.checked).length+' / '+b.length};$('#cList').addEventListener('count',count);count();
+});
+</script>
+<script>Power.page('academy','Programming','ప్రోగ్రామింగ్',view=>{
+view.innerHTML="<h1>Programming Academy / ప్రోగ్రామింగ్</h1>\n<div id=\"langs\"></div><div id=\"aList\"></div><pre id=\"full\"></pre>\n<div class=\"box\"><b>Run Python / పైథాన్ రన్ చేయండి</b><textarea id=\"code\">for i in range(1, 4):\n    print(\"Code Kavach\", i)</textarea><button class=\"go\" id=\"run\">Run</button><pre id=\"res\"></pre><small>Java and C++ need a compiler on your device.</small></div>";
+const L={"Python": [[["Basics", "Print \u2014 print(\"Hi\")\nVariables \u2014 x = 5\nLoop \u2014 for i in range(3): print(i)"], ["Intermediate", "Function \u2014 def add(a, b): return a + b\nList \u2014 nums = [1, 2, 3]\nDictionary \u2014 d = {\"a\": 1}"], ["Advanced", "Class \u2014 class Dog: pass\nErrors \u2014 try: ... except ValueError: ...\nComprehension \u2014 [x*x for x in range(5)]"]], "def area(w, h):\n    return w * h\n\nprint(area(4, 5))"], "Java": [[["Basics", "Main \u2014 public static void main(String[] args)\nVariables \u2014 int x = 5;\nPrint \u2014 System.out.println(\"Hi\");"], ["Intermediate", "Object \u2014 Student s = new Student();\nInheritance \u2014 class B extends A {}\nCollections \u2014 ArrayList and HashMap"], ["Advanced", "Exceptions \u2014 try { } catch (Exception e) { }\nStreams \u2014 list.stream().filter(x -> x > 0)\nThreads \u2014 ExecutorService runs tasks"]], "public class Main {\n  public static void main(String[] args) {\n    for (int i = 1; i <= 3; i++) System.out.println(\"Code Kavach \" + i);\n  }\n}"], "C++": [[["Basics", "Main \u2014 int main() { return 0; }\nPrint \u2014 std::cout << \"Hi\";\nLoop \u2014 for (int i = 0; i < 3; i++) {}"], ["Intermediate", "Vector \u2014 std::vector<int> v;\nReferences \u2014 int& r = x;\nClass \u2014 class Car { public: int speed; };"], ["Advanced", "Smart pointers \u2014 std::unique_ptr owns one object\nTemplates \u2014 template <typename T>\nAlgorithms \u2014 std::sort(v.begin(), v.end())"]], "#include <iostream>\nint main() {\n  for (int i = 1; i <= 3; i++) std::cout << \"Code Kavach \" << i << \"\\n\";\n}"]};const show=k=>{lessons($('#aList'),L[k][0]);$('#full').textContent=k+' full example:\n'+L[k][1]};for(const k in L)el('button',k,$('#langs')).onclick=()=>show(k);show('Python');
+$('#run').onclick=async()=>$('#res').textContent=noPy()?'Python engine did not load. Check internet and reload.':await py($('#code').value);
+
+
+});
+</script>
+<script>Power.page('hacking','Ethical Hacking','ఎథికల్ హ్యాకింగ్',view=>{
+view.innerHTML="<h1>Ethical Hacking &amp; Digital Security Academy</h1>\n<p class=\"box\">Practise only on your own systems or with written permission.<br>మీ స్వంత సిస్టమ్‌లు లేదా రాతపూర్వక అనుమతి ఉన్నవాటిపైనే ప్రాక్టీస్ చేయండి.</p><div id=\"hList\"></div>\n<div class=\"box\"><b>Lab: password strength / పాస్‌వర్డ్ బలం</b><input id=\"test\" placeholder=\"Type a made-up password\"><p id=\"str\"></p></div>\n<div class=\"box\"><b>Lab: phishing check</b><p>“Your bank account closes today! Click http://bank-verify.xyz and send your OTP.”</p><button data-ph=\"0\">Safe</button><button data-ph=\"1\">Phishing</button><p id=\"phr\"></p></div>";
+lessons($('#hList'),[["Beginner", "Law and permission — get written scope before any test\nDevice hygiene — updates, screen lock, backups"], ["Intermediate", "Own lab — virtual machines on an isolated network\nOWASP Top 10 — common web risks and their fixes"], ["Advanced", "Hardening — remove unused services and default passwords\nMonitoring — alert on unusual sign-ins"], ["Professional", "Reporting — evidence, impact and fix\nResponsible disclosure — tell the owner privately"]],0);// labs
+$('#test').oninput=e=>{const v=e.target.value,s=(v.length>=12)+/[A-Z]/.test(v)+/[a-z]/.test(v)+/\d/.test(v)+/\W/.test(v);$('#str').textContent=['Very weak','Weak','Weak','Fair','Good','Strong'][s]+' ('+s+'/5)'};
+$$('[data-ph]').forEach(b=>b.onclick=()=>$('#phr').textContent=+b.dataset.ph?'Correct! Urgency, strange link and OTP request are warning signs.':'Look again: check the link and the OTP request.');
+
+
+});
+</script>
+<script>Power.page('game','Cyber World','సైబర్ ప్రపంచం',view=>{
+view.innerHTML="<div id=\"start\" class=\"hero box\"><h1>CODE KAVACH – CYBER WORLD</h1><p>Walk the city and clear 8 missions.<br>నగరంలో తిరిగి 8 మిషన్లు పూర్తి చేయండి.</p><button class=\"go\" id=\"play\">Start / ప్రారంభం</button></div>\n<div id=\"play2\" hidden><p id=\"xp\"></p><canvas id=\"cv\" width=\"360\" height=\"360\"></canvas>\n<div class=\"pad\"><button data-m=\"0,-1\">▲</button><br><button data-m=\"-1,0\">◀</button><button data-m=\"0,1\">▼</button><button data-m=\"1,0\">▶</button></div>\n<div class=\"box\" id=\"mis\">Walk onto a gold building. / బంగారు భవనం మీదకు వెళ్ళండి.</div></div>";
+// game
+const M=[{x:3,y:2,q:'Print exactly: Hello Code Kavach',o:'Hello Code Kavach'},{x:12,y:3,q:'Print the sum of 15 and 27',o:'42'},{x:8,y:8,q:'Use a loop to print 1, 2, 3 on separate lines',o:'1\n2\n3'},
+{x:2,y:12,q:'A stranger asks for your OTP. What do you do?',c:['Refuse','Share it']},{x:13,y:11,q:'Which password is strongest?',c:['river-Mango-92-cloud!','12345678']},{x:14,y:14,q:'What does 2FA add?',c:['A second proof of identity','Faster internet']}
+,{x:7,y:13,q:'Print the even numbers from 2 to 10, one per line',o:'2\n4\n6\n8\n10'},{x:5,y:6,q:'Write add(a,b) and print add(20,22)',o:'42'}];
+let me={x:7,y:5},won=load('won',[]);
+function draw(){const g=$('#cv').getContext('2d'),cx=Math.max(0,Math.min(7,me.x-4)),cy=Math.max(0,Math.min(7,me.y-4));
+for(let i=0;i<9;i++)for(let j=0;j<9;j++){const x=cx+i,y=cy+j;g.fillStyle=(x%5===0||y%5===0)?'#566079':(x+y)%2?'#2f7a57':'#348660';g.fillRect(i*40,j*40,40,40)}
+g.font='26px sans-serif';g.textAlign='center';g.textBaseline='middle';M.forEach((m,i)=>{const X=(m.x-cx)*40,Y=(m.y-cy)*40;g.fillStyle='#ffb627';g.fillRect(X+3,Y+3,34,34);g.fillStyle='#132347';g.fillText(won.includes(i)?'✓':i+1,X+20,Y+21)});
+g.fillText('🧑‍💻',(me.x-cx)*40+20,(me.y-cy)*40+21);$('#xp').textContent='XP '+won.length*100+' | Missions '+won.length+'/'+M.length+(won.length===M.length?' 🏆 City secured!':'')}
+function move(dx,dy){me.x=Math.max(0,Math.min(15,me.x+dx));me.y=Math.max(0,Math.min(15,me.y+dy));draw();const i=M.findIndex(m=>m.x===me.x&&m.y===me.y);if(i>=0)mission(i)}
+function win(i,r){if(!won.includes(i))won.push(i);save('won',won);draw();r.textContent='Mission complete! / మిషన్ పూర్తయింది!'}
+function mission(i){const m=M[i],b=$('#mis');b.textContent='';el('b','Mission '+(i+1)+': '+m.q,b);const r=el('pre','');
+if(m.o){const t=el('textarea','',b);t.setAttribute('aria-label','Python code');el('button','Run code',b).onclick=async()=>{if(noPy())return r.textContent='Python engine did not load.';const out=(await py(t.value)).trim();out===m.o?win(i,r):r.textContent='Output: '+out+'\nTry again.'}}
+else[...m.c].sort(()=>Math.random()-.5).forEach(c=>el('button',c,b).onclick=()=>c===m.c[0]?win(i,r):r.textContent='Try again.');b.append(r);b.scrollIntoView({block:'nearest'})}
+$('#play').onclick=()=>{$('#start').hidden=true;$('#play2').hidden=false;draw()};
+$$('[data-m]').forEach(b=>b.onclick=()=>move(...b.dataset.m.split(',').map(Number)));
+onkeydown=(e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d&&Power.now==='game'&&!$('#play2').hidden&&!/TEXT|INPUT/.test(e.target.tagName)){e.preventDefault();move(...d)}});
+
+});
+</script>
+<script>Power.start()</script></body></html>
